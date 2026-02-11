@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For My Love ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Alex+Brush&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  overflow:hidden;
+  font-family:'Alex Brush',cursive;
+  background:linear-gradient(#f8d7da,#f4c2c2);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+}
+
+/* ================= CARD ================= */
+
+.card{
+  background:#efd3d3;
+  width:85%;
+  max-width:650px;
+  padding:60px 40px;
+  text-align:center;
+  border-radius:8px;
+  box-shadow:0 15px 40px rgba(0,0,0,0.25);
+  display:none;
+  opacity:0;
+  transform:translateY(30px);
+}
+
+.card.show{
+  animation:riseFade 1.6s ease forwards;
+}
+
+@keyframes riseFade{
+  to{opacity:1;transform:translateY(0);}
+}
+
+h1,h2{
+  font-family:'Great Vibes',cursive;
+  color:#b11226;
+}
+
+h1{font-size:60px;}
+h2{font-size:50px;}
+
+p{font-size:22px;color:#b11226;}
+
+/* ================= OPEN BUTTON ================= */
+
+.open-btn{
+  padding:18px 40px;
+  font-size:22px;
+  border-radius:40px;
+  border:none;
+  background:#e63946;
+  color:white;
+  cursor:pointer;
+}
+
+/* ================= LOVE LETTER ================= */
+
+.heart-btn{
+  font-size:34px;
+  cursor:pointer;
+  display:inline-block;
+  animation:glowPulse 2s infinite;
+}
+
+@keyframes glowPulse{
+  0%,100%{text-shadow:0 0 6px rgba(255,0,0,.4);}
+  50%{text-shadow:0 0 20px rgba(255,0,0,1);}
+}
+
+#hiddenLetter{
+  display:none;
+  font-size:26px; /* bigger */
+  margin-top:10px;
+  color:#b11226;
+  font-family:'Alex Brush',cursive;
+}
+
+/* ================= BALLOONS ================= */
+
+.balloon-cluster{
+  position:fixed;
+  top:10px;
+  display:flex;
+  gap:6px;
+  opacity:0;
+  transition:opacity 1.5s;
+}
+
+.left-cluster{left:10px;}
+.right-cluster{right:10px;}
+
+.top-balloon{
+  font-size:30px;
+  cursor:pointer;
+}
+
+.balloon-message{
+  position:fixed;
+  top:75px;
+  max-width:200px;
+  background:#efd3d3;
+  padding:12px;
+  border-radius:10px;
+  font-size:18px;
+  display:none;
+  color:#b11226;
+  font-family:'Playfair Display',serif;
+}
+
+/* ================= LOVE COUNTER ================= */
+
+.love-counter{
+  position:fixed;
+  bottom:150px;
+  right:15px;
+  font-size:20px; /* bigger */
+  color:#b11226;
+  text-align:right;
+  cursor:pointer;
+  display:none;
+  font-family:'Playfair Display',serif;
+}
+
+.counter-secret{
+  display:none;
+  font-size:22px; /* bigger */
+  margin-top:6px;
+  font-family:'Alex Brush',cursive;
+}
+
+/* ================= HEARTS ================= */
+
+.floating-heart{
+  position:absolute;
+  font-size:22px;
+  animation:floatUp 7s linear infinite;
+}
+
+@keyframes floatUp{
+  from{transform:translateY(110vh);}
+  to{transform:translateY(-10vh);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- BALLOONS -->
+<div class="balloon-cluster left-cluster" id="leftBalloons">
+<span class="top-balloon" onclick="showBalloonMessage(0)">🎈</span>
+<span class="top-balloon" onclick="showBalloonMessage(1)">🎈</span>
+<span class="top-balloon" onclick="showBalloonMessage(2)">🎈</span>
+</div>
+
+<div class="balloon-cluster right-cluster" id="rightBalloons">
+<span class="top-balloon" onclick="showBalloonMessage(3)">🎈</span>
+<span class="top-balloon" onclick="showBalloonMessage(4)">🎈</span>
+<span class="top-balloon" onclick="showBalloonMessage(5)">🎈</span>
+</div>
+
+<div id="balloonMessage" class="balloon-message"></div>
+
+<button class="open-btn" onclick="openCard()">Open Me ❤️</button>
+
+<div class="card" id="card">
+<h1>Happy Valentine’s Day</h1>
+<h2>My Love</h2>
+
+<p>To the one who holds the key to my heart 🔑❤️ I love you with every ounce of love my heart holds 💘</p>
+
+<div>
+<span class="heart-btn" onclick="toggleLetter()">💌</span>
+<div id="hiddenLetter"></div>
+</div>
+
+<p style="margin-top:40px;">With love, always, your girl</p>
+</div>
+
+<div class="love-counter" id="loveCounter">
+Together for <span id="counterTime"></span> <span id="counterHeart">❤️</span>
+<div class="counter-secret" id="counterSecret"></div>
+</div>
+
+<script>
+
+/* ================= TYPEWRITER ================= */
+
+function typeWriter(el,text,speed=25){
+  el.innerHTML="";
+  let i=0;
+  const t=setInterval(()=>{
+    el.innerHTML+=text.charAt(i);
+    i++;
+    if(i>=text.length) clearInterval(t);
+  },speed);
+}
+
+/* ================= OPEN ================= */
+
+function openCard(){
+  document.querySelector(".open-btn").style.display="none";
+  card.style.display="block";
+  card.classList.add("show");
+  loveCounter.style.display="block";
+  leftBalloons.style.opacity=1;
+  rightBalloons.style.opacity=1;
+  startHearts();
+}
+
+/* ================= HEARTS ================= */
+
+function startHearts(){
+  setInterval(()=>{
+    const h=document.createElement("div");
+    h.className="floating-heart";
+    h.innerHTML="❤️";
+    h.style.left=Math.random()*100+"vw";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),7000);
+  },500);
+}
+
+/* ================= LOVE LETTER (TYPE) ================= */
+
+const letterText="I will love you till my last breath ❤️";
+
+function toggleLetter(){
+  const box=hiddenLetter;
+
+  if(box.style.display==="block"){
+    box.style.display="none";
+    return;
+  }
+
+  box.style.display="block";
+  typeWriter(box,letterText,25);
+}
+
+/* ================= BALLOONS ================= */
+
+const balloonMessages=[
+"You are my favourite ❤️",
+"I would choose you a million times ❤️",
+"You are the best thing ever ❤️",
+"Your smile melts me ❤️",
+"Forever and always ❤️",
+"You're my end and beginning ❤️"
+];
+
+function showBalloonMessage(i){
+  balloonMessage.style.display="block";
+  typeWriter(balloonMessage,balloonMessages[i],20);
+}
+
+/* ================= TIMER (yrs, wks, days, hrs) ================= */
+
+const startDate=new Date("2024-01-01");
+
+setInterval(()=>{
+  const diff=new Date()-startDate;
+
+  const yrs=Math.floor(diff/31557600000);
+  const wks=Math.floor(diff/604800000)%52;
+  const days=Math.floor(diff/86400000)%7;
+  const hrs=Math.floor(diff/3600000)%24;
+
+  counterTime.innerHTML=
+  `${yrs}y ${wks}w ${days}d ${hrs}h`;
+},1000);
+
+/* toggle secret with typing */
+
+const secretText="For you, the world 💋";
+
+counterHeart.onclick=()=>{
+  if(counterSecret.style.display==="block"){
+    counterSecret.style.display="none";
+  } else {
+    counterSecret.style.display="block";
+    typeWriter(counterSecret,secretText,25);
+  }
+};
+</script>
+
+</body>
+</html>
